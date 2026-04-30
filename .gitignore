@@ -1,0 +1,5 @@
+celesc_config.yaml
+__pycache__/
+*.pyc
+CLAUDE.md
+
