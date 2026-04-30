@@ -1,0 +1,10 @@
+credentials:
+- name: cred01
+  username: cred01@gmail.com
+  password: 12345678
+- name: cred02
+  username: cred02@gmail.com
+  password: 12345678
+defaults:
+  headless: true
+  timeout: 30
