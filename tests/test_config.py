@@ -18,13 +18,12 @@ def test_load_sample_config():
     cfg = load_config(FIXTURE)
     assert len(cfg.credentials) == 3
 
-    rafael, another, empty = cfg.credentials
-    assert rafael.name == "rafael"
-    assert rafael.username == "rafael.f.ru@gmail.com"
-    assert rafael.password == "246rrkK!"
-    assert rafael.ucs == [4836570, 26614449]
-    assert rafael.is_populated
-    assert rafael.label == "rafael"
+    populated, another, empty = cfg.credentials
+
+    assert populated.name == "alice"
+    assert populated.ucs == [10000001, 10000002]
+    assert populated.is_populated
+    assert populated.label == "alice"
 
     assert another.name is None
     assert another.label == "another@example.com"
@@ -46,8 +45,8 @@ def test_round_trip(tmp_path):
 
     reloaded = load_config(src)
     assert reloaded.credentials[1].ucs == [9999999]
-    assert reloaded.credentials[0].ucs == [4836570, 26614449]
-    assert reloaded.credentials[0].name == "rafael"
+    assert reloaded.credentials[0].ucs == [10000001, 10000002]
+    assert reloaded.credentials[0].name == "alice"
     assert reloaded.defaults == cfg.defaults
 
 

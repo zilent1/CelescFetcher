@@ -1,0 +1,17 @@
+credentials:
+  - name: alice
+    username: alice@example.com
+    password: "alice-password"
+    ucs: [10000001, 10000002]
+
+  - username: another@example.com
+    password: "another-password"
+
+  - name: empty-explicit
+    username: third@example.com
+    password: "third-password"
+    ucs: []
+
+defaults:
+  headless: true
+  timeout: 30
